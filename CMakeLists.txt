@@ -1,9 +1,9 @@
-message( "-------------------- Begin OmniverseConnector CmakeLists.txt ----------------------------------------")
-
+cmake_minimum_required(VERSION 3.15)
 cmake_policy(SET CMP0091 NEW) # Support MSVC_RUNTIME_LIBRARY for including static crts with a project
 
+message( "-------------------- Begin OmniverseConnector CmakeLists.txt ----------------------------------------")
+
 project(OmniverseConnector)
-cmake_minimum_required(VERSION 3.3)
 
 set(CMAKE_CXX_STANDARD 17)
 
