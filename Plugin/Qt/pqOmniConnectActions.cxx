@@ -134,13 +134,21 @@ void pqOmniConnectActions::setViewIntProperty(const char* propertyName, int valu
 	  return;
 
   pqServer* server = m_activeOmniView->getServer();
+  if (!server)
+    return;
+
   vtkSMProxy* proxy = server->activeViewSelectionModel()->GetCurrentProxy();
+  if (!proxy)
+    return;
 
   vtkSMProperty* prop = proxy->GetProperty(propertyName);
-  
-  Q_ASSERT(prop != nullptr);
+  if (!prop)
+    return;
+
   vtkSMIntVectorProperty* vectorProp = vtkSMIntVectorProperty::SafeDownCast(prop);
-  Q_ASSERT(vectorProp != nullptr);
+  if (!vectorProp)
+    return;
+
   vectorProp->SetElement(0, value); // assume 1 element for now
   proxy->UpdateVTKObjects();
 }
