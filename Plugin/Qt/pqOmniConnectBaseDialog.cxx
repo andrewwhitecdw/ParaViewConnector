@@ -139,7 +139,9 @@ void pqOmniConnectBaseDialog::restoreButtonGroupStates(QButtonGroup* buttonGroup
 	Q_ASSERT(m_config != nullptr);
 	m_config->beginGroup(buttonGroup->objectName());
 	int checkedId = m_config->value("checked").toInt();
-	buttonGroup->button(checkedId)->setChecked(true);
+	if (QAbstractButton* button = buttonGroup->button(checkedId)) {
+		button->setChecked(true);
+	}
 	m_config->endGroup();
 }
 
