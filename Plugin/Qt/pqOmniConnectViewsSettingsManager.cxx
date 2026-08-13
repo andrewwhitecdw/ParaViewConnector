@@ -162,7 +162,7 @@ QString pqOmniConnectViewsSettingsManager::getActiveViewName()
 {
   // Returns current connector view name. If current view isn't an OV connector view we return null
   pqView* view = pqActiveObjects::instance().activeView();
-  if (!view || (view &&!view->getViewProxy())) {
+  if (!view || !view->getViewProxy()) {
     return QString();
   }
   QString logName = QString(view->getViewProxy()->GetLogName());
