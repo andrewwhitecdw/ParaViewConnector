@@ -111,7 +111,7 @@ public:
 
   void SceneFlushAndReset(OmniConnect* connector)
   {
-    if (this->DeferredSceneFlush)
+    if (this->DeferredSceneFlush && connector)
       connector->FlushSceneUpdates();
 
     this->DeferredSceneFlush = false;
