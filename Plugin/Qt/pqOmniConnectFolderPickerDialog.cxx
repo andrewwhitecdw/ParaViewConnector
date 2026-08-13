@@ -90,16 +90,10 @@ void pqOmniConnectFolderPickerDialog::onInit(bool editable, pqOmniConnectViewSet
 		this->loadContent();
 	}
 	else {
-		if (settings.OutputLocal) {
-			QString projectDirectory = QString("%1/Session_%2").arg(settings.LocalOutputDirectory).arg(settings.SessionNumber);
-			m_ui.pathLineEdit->setText(projectDirectory);
-			m_ui.projectFolderLineEdit->setText(projectDirectory);
-		}
-		else {
-			QString projectDirectory = QString("%1/Session_%2").arg(settings.OmniWorkingDirectory).arg(settings.SessionNumber);
-			m_ui.pathLineEdit->setText(projectDirectory);
-			m_ui.projectFolderLineEdit->setText(projectDirectory);
-		}
+		QString baseDirectory = settings.OutputLocal ? settings.LocalOutputDirectory : settings.OmniWorkingDirectory;
+		QString projectDirectory = QString("%1/Session_%2").arg(baseDirectory).arg(settings.SessionNumber);
+		m_ui.pathLineEdit->setText(projectDirectory);
+		m_ui.projectFolderLineEdit->setText(projectDirectory);
 
 		// Set guide label
 		QString activeView = m_settingsManager.getActiveViewName();
