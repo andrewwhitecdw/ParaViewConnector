@@ -35,7 +35,8 @@
 
 pqOmniConnectFolderPickerDialog::pqOmniConnectFolderPickerDialog(QWidget* p, pqOmniConnectViewsSettingsManager& settingsManager, Qt::WindowFlags f)
   : pqOmniConnectBaseDialog(p, settingsManager, f),
-	m_omniRootItem(nullptr)
+	m_omniRootItem(nullptr),
+	m_treeModel(nullptr)
 {
   m_ui.setupUi(this);
   this->init();
