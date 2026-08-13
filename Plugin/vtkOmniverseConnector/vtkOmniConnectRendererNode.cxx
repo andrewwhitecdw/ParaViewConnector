@@ -123,7 +123,7 @@ public:
   vtkOmniConnectTempArrays TempArrays;
   bool DeferredSceneFlush = false;
   size_t RunningActorId = 0;
-  char* DefaultProgressText = nullptr;
+  const char* DefaultProgressText = nullptr;
   int NumActorNodes = 0;
   int NumActorsProcessed = -1;
   bool GuiUpdated = false;
