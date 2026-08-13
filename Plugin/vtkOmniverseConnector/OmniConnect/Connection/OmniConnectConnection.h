@@ -36,7 +36,7 @@ struct OmniConnectConnectionSettings
 {
   std::string HostName;
   std::string WorkingDirectory;
-  bool CheckWritePermissions;
+  bool CheckWritePermissions = false;
 };
 
 class OmniConnectConnection
