@@ -49,7 +49,7 @@ void pqOmniConnectBaseDialog::tryServerConnect(bool forceReconnect, const QStrin
 		pqOmniConnectViewSettings tempSettings = m_settingsManager.getSettings();
 
 		// Overwrites server url when specified. Otherwise use the server url from current settings
-		if (!host.isNull()) {
+		if (!host.isEmpty()) {
 			tempSettings.OmniServer = host;
 		}
 		tempSettings.OutputLocal = false; // attempt to connect to Nucleus
