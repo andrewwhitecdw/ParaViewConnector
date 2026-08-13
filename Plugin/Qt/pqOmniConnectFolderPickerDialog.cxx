@@ -227,7 +227,7 @@ void pqOmniConnectFolderPickerDialog::loadContentForParent(const QModelIndex& pa
 	pqOmniConnectDataItem* item = m_treeModel->getItem(parentIndex);
 
 	// Repopulate children of the selected item by clearing them first
-	if (item->parent() != nullptr) {
+	if (item->childCount() > 0) {
 		m_treeModel->removeRows(0, item->childCount(), parentIndex);
 	}
 
