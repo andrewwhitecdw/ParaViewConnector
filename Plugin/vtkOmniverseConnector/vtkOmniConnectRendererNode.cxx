@@ -448,6 +448,9 @@ void vtkOmniConnectRendererNode::CheckOpenGLState()
 //------------------------------------------------------------------------------
 void vtkOmniConnectRendererNode::ResetOpenGLState()
 {
+  if (!this->OpenGLWindow)
+    return;
+
   // Make sure we're resetting (reading back) GL state from the appropriate context.
   this->OpenGLWindow->MakeCurrent();
 
