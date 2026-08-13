@@ -406,7 +406,11 @@ void vtkOmniConnectRendererNode::SetActorProgress(double actorPercentage, bool s
   if (actorPercentage == 0.0)
     this->Internals->NumActorsProcessed++;
 
-  double percentageActorsComplete = (double)this->Internals->NumActorsProcessed / (double)this->Internals->NumActorNodes;
+  double percentageActorsComplete = 0.0;
+  if (this->Internals->NumActorNodes > 0)
+  {
+    percentageActorsComplete = (double)this->Internals->NumActorsProcessed / (double)this->Internals->NumActorNodes;
+  }
   if (showInGui && this->ProgressNotifier)
   {
     this->ProgressNotifier->UpdateProgress(percentageActorsComplete + actorPercentage);
