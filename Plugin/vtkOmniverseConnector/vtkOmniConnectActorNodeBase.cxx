@@ -135,7 +135,7 @@ void vtkOmniConnectActorNodeBaseInternals::CountNumberOfSubGeoms(vtkProp3D* prop
     vtkMapper* mapper = actor->GetMapper();
     vtkPolyData* polyData = nullptr;
     vtkDataObject* dobj = nullptr;
-    if (mapper->GetNumberOfInputPorts() > 0)
+    if (mapper && mapper->GetNumberOfInputPorts() > 0)
     {
       dobj = mapper->GetInputDataObject(0, 0);
       polyData = vtkPolyData::SafeDownCast(dobj);
