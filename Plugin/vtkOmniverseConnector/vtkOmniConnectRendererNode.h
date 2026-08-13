@@ -182,7 +182,7 @@ protected:
 
   vtkAlgorithm* ProgressNotifier = nullptr;
 
-  vtkOpenGLRenderWindow* OpenGLWindow;
+  vtkOpenGLRenderWindow* OpenGLWindow = nullptr;
 
 private:
   vtkOmniConnectRendererNode(const vtkOmniConnectRendererNode&) = delete;
