@@ -316,7 +316,8 @@ void vtkOmniConnectActorNodeBase::ConnectorRender(bool prepass)
   size_t actorId = connectActorCache->GetId();
 
   double sceneTimeStep = rNode->GetSceneTime();
-  double animTimeStep = this->VtkProp3D->GetPropertyKeys() ? this->VtkProp3D->GetPropertyKeys()->Get(vtkDataObject::DATA_TIME_STEP()) : 0.0f;
+  vtkInformation* propertyKeys = this->VtkProp3D->GetPropertyKeys();
+  double animTimeStep = propertyKeys ? propertyKeys->Get(vtkDataObject::DATA_TIME_STEP()) : 0.0;
 
   // Store changes in a persistent place, as this routine is split in execution between prepass and postpass
   if (prepass)
