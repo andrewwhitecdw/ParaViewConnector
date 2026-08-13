@@ -228,7 +228,6 @@ void vtkOmniConnectRendererNode::Render(bool prepass)
   // Capture/cache VTK camera parameters at every render (no USD write yet)
   this->SyncCameraToUSD();
 
-  double sceneTimeStep = this->SceneTime;
   if (prepass)
   {
     this->Internals->SceneFlushAndReset(this->Connector);
