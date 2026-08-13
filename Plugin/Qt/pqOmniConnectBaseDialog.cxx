@@ -75,7 +75,7 @@ void pqOmniConnectBaseDialog::init() {
 	m_settingsManager.updateCurrentSettings();
 	QString activeView = m_settingsManager.getActiveViewName();
 	pqOmniConnectViewSettings settings = m_settingsManager.getSettings();
-	bool editable = activeView.isNull();
+	bool editable = activeView.isEmpty();
 	onInit(editable, settings);
 }
 
