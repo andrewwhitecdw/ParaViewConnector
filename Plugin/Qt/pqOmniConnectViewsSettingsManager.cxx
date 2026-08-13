@@ -66,6 +66,9 @@ class pqOmniConnectViewsSettingsManagerCallbacks : public vtkObject
     void resetConnectionState() { m_settingsManager->resetConnectionState(); }
     void resetOmniClientState() { m_settingsManager->resetOmniClientState(); }
 
+    void onConnectionCreated(vtkObject*, unsigned long, void*) { m_settingsManager->resetOmniClientState(); }
+    void onConnectionClosed(vtkObject*, unsigned long, void*) { m_settingsManager->resetConnectionState(); }
+
     pqOmniConnectViewsSettingsManager* m_settingsManager = nullptr;
 
   protected:
@@ -146,8 +149,8 @@ pqOmniConnectViewsSettingsManager::pqOmniConnectViewsSettingsManager(QObject* pa
 
   // Watch connection changes indicating new proxies and proxymanager (to reset connection)
   vtkProcessModule* pm = vtkProcessModule::GetProcessModule();
-  pm->AddObserver(vtkCommand::ConnectionCreatedEvent, vtkCallbacks.Get(), &pqOmniConnectViewsSettingsManagerCallbacks::resetOmniClientState);
-  pm->AddObserver(vtkCommand::ConnectionClosedEvent, vtkCallbacks.Get(), &pqOmniConnectViewsSettingsManagerCallbacks::resetConnectionState);
+  pm->AddObserver(vtkCommand::ConnectionCreatedEvent, vtkCallbacks.Get(), &pqOmniConnectViewsSettingsManagerCallbacks::onConnectionCreated);
+  pm->AddObserver(vtkCommand::ConnectionClosedEvent, vtkCallbacks.Get(), &pqOmniConnectViewsSettingsManagerCallbacks::onConnectionClosed);
 
   // Either the proxies have already been set, or not yet, so just try to reset state now and also allow to wait for onProxyRegistered signal
   vtkCallbacks->resetConnectionState();
