@@ -172,8 +172,6 @@ QString pqOmniConnectViewsSettingsManager::getActiveViewName()
 bool pqOmniConnectViewsSettingsManager::isOmniViewActive()
 {
   QString activeViewName = getActiveViewName();
-  std::string readableName = activeViewName.toStdString();
-
   return m_viewsSettings.contains(activeViewName);
 }
 
