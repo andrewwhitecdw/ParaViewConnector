@@ -321,7 +321,7 @@ void pqOmniConnectFolderPickerDialog::getOmniFilesAndFolders(const QString& sear
 	//split the retrived data into folders and files
 	for (int i = 0; i < pvUrlInfo->GetUrlInfoList().size; i++) {
 		std::string urlT = urlInfos[i].Url;
-		if (urlT.find("/", 0) == 0) // trim the leading /
+		if (!urlT.empty() && urlT.front() == '/') // trim the leading /
 			urlT = urlT.substr(1);
 		if (urlT.find("/.thumbs/") == std::string::npos) {
 			if (urlInfos[i].IsFile) {
