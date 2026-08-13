@@ -187,6 +187,8 @@ void vtkPVOmniConnectNamesManager::SetActorName(vtkView* view, vtkPVDataRepresen
     if(!siObj)
       return;
     vtkSIProxy* siProxy = vtkSIProxy::SafeDownCast(siObj);
+    if(!siProxy)
+      return;
 
     // Get the representation base name and the representation type string
     const char* siReprName = siProxy->GetLogNameOrDefault();
