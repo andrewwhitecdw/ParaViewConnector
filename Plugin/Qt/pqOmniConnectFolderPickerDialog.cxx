@@ -280,8 +280,13 @@ void pqOmniConnectFolderPickerDialog::getFilesAndFolders(const pqOmniConnectData
 
 QString pqOmniConnectFolderPickerDialog::formatTime(time_t time) {
 	std::tm * ptm = std::localtime(&time);
-	char buffer[30];
-	std::strftime(buffer, 30, "%m/%d/%Y %H:%M:%S", ptm);
+	if (!ptm) {
+		return QString();
+	}
+	char buffer[30] = {};
+	if (std::strftime(buffer, sizeof(buffer), "%m/%d/%Y %H:%M:%S", ptm) == 0) {
+		return QString();
+	}
 	return QString(buffer);
 }
 
