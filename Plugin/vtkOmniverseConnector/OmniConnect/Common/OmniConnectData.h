@@ -35,6 +35,7 @@
 #include <functional>
 #include <stdint.h>
 #include <ctime>
+#include <cstring>
 
 enum class OmniConnectType
 {
@@ -444,9 +445,20 @@ struct OmniConnectUrlInfo
   uint64_t Size = 0;
   const char* Author = nullptr;
   bool IsFile = false;
-  bool operator<(const OmniConnectUrlInfo& v) const { return Url < v.Url; }
-  bool operator==(const OmniConnectUrlInfo& v) const { return Url == v.Url; }
-  bool operator!=(const OmniConnectUrlInfo& v) const { return Url != v.Url; }
+  bool operator<(const OmniConnectUrlInfo& v) const
+  {
+    if (Url == v.Url) return false;
+    if (!Url) return true;
+    if (!v.Url) return false;
+    return std::strcmp(Url, v.Url) < 0;
+  }
+  bool operator==(const OmniConnectUrlInfo& v) const
+  {
+    if (Url == v.Url) return true;
+    if (!Url || !v.Url) return false;
+    return std::strcmp(Url, v.Url) == 0;
+  }
+  bool operator!=(const OmniConnectUrlInfo& v) const { return !(*this == v); }
 };
 
 struct OmniConnectUrlInfoList
