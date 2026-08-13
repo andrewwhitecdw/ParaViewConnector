@@ -179,10 +179,26 @@ bool pqOmniConnectViewsSettingsManager::isOmniViewActive()
 
 bool pqOmniConnectViewsSettingsManager::isOmniView(pqView* view)
 {
-  pqServer* server = view->getServer();
-  vtkSMProxy* proxy = server->activeViewSelectionModel()->GetCurrentProxy();
+  if (!view)
+  {
+    return false;
+  }
 
-  return proxy && strcmp(proxy->GetXMLGroup(), OMNI_RENDERVIEW_PROXY_GROUP) == 0 && strcmp(proxy->GetXMLName(), OMNI_RENDERVIEW_PROXY_NAME) == 0;
+  pqServer* server = view->getServer();
+  if (!server)
+  {
+    return false;
+  }
+
+  vtkSMProxySelectionModel* selection = server->activeViewSelectionModel();
+  if (!selection)
+  {
+    return false;
+  }
+
+  vtkSMProxy* proxy = selection->GetCurrentProxy();
+  return proxy && strcmp(proxy->GetXMLGroup(), OMNI_RENDERVIEW_PROXY_GROUP) == 0 &&
+    strcmp(proxy->GetXMLName(), OMNI_RENDERVIEW_PROXY_NAME) == 0;
 }
 
 pqOmniConnectViewSettings pqOmniConnectViewsSettingsManager::getSettings() 
