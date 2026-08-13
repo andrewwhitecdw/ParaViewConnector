@@ -299,16 +299,19 @@ void pqOmniConnectViewsSettingsManager::onViewCreated(pqView* view)
     dialog->checkDataAndShow(); // Purely to update the OpenView group, even though it's invisible, so that all paths to 'Current' apps will be updated once the dialog is closed
     dialog->exec(); // Block to let the user choose the view settings
 
-    // Set Window name and observe view events
-    vtkRenderWindow* win = view->getViewProxy()->GetRenderWindow();
-    win->SetWindowName(view->getViewProxy()->GetLogName());
-
     // Cache the connection settings used for this view's creation.
     pqServer* server = view->getServer();
     cacheConnectorViewSettings(view->getViewProxy()->GetLogName(), server->getNumberOfPartitions());
 
-    // Observe view deletion event to remove its settings from cache
-    win->AddObserver(vtkCommand::DeleteEvent, vtkCallbacks.Get(), &pqOmniConnectViewsSettingsManagerCallbacks::processViewEvents);
+    // Set Window name and observe view events
+    vtkRenderWindow* win = view->getViewProxy()->GetRenderWindow();
+    if (win)
+    {
+      win->SetWindowName(view->getViewProxy()->GetLogName());
+
+      // Observe view deletion event to remove its settings from cache
+      win->AddObserver(vtkCommand::DeleteEvent, vtkCallbacks.Get(), &pqOmniConnectViewsSettingsManagerCallbacks::processViewEvents);
+    }
   }
 }
 
