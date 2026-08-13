@@ -57,10 +57,10 @@ namespace
     };
 
     bool hasCells =
-      (prims[0] && prims[0]->GetNumberOfCells()) ||
-      (prims[1] && prims[1]->GetNumberOfCells()) ||
-      (prims[2] && prims[2]->GetNumberOfCells()) ||
-      (prims[3] && prims[3]->GetNumberOfCells());
+      (prims[0] && prims[0]->GetNumberOfCells() > 0) ||
+      (prims[1] && prims[1]->GetNumberOfCells() > 0) ||
+      (prims[2] && prims[2]->GetNumberOfCells() > 0) ||
+      (prims[3] && prims[3]->GetNumberOfCells() > 0);
 
     return hasCells;
   }
