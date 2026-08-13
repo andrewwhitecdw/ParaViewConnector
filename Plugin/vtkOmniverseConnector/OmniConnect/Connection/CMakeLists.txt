@@ -177,7 +177,7 @@ if(${OMNICONNECT_USE_OMNIVERSE})
   list(APPEND OMNICLIENT_SHARED_LIBS omniclient)
 
   # Check structure and use appropriate approach
-  if(EXISTS "include/OmniUsdResolver.h")
+  if(OMNIUSDRESOLVER_ROOT_DIR AND EXISTS "${OMNIUSDRESOLVER_ROOT_DIR}/include/OmniUsdResolver.h")
     # Old structure: use get_omni_dependency for manual setup
     get_omni_dependency(
       OMNIUSDRESOLVER_ROOT_DIR
