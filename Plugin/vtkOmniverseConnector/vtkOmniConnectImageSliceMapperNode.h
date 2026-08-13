@@ -21,8 +21,8 @@
 #
 ###############################################################################*/
 
-#ifndef vtkImageSliceMapperNode_h
-#define vtkImageSliceMapperNode_h
+#ifndef vtkOmniConnectImageSliceMapperNode_h
+#define vtkOmniConnectImageSliceMapperNode_h
 
 #include "OmniConnectData.h"
 
