@@ -208,9 +208,15 @@ std::string vtkPVOmniConnectProxy::GetUser(vtkSMProxy* proxy, const char* server
 void vtkPVOmniConnectProxy::GetUrlInfoList(vtkSMProxy* proxy, const char* url, vtkPVOmniConnectProxyUrlInfo* proxyUrlInfo)
 {
   vtkSMProperty* prop = proxy->GetProperty("UrlInfoList_Url");
-  assert(prop);
+  if (!prop)
+  {
+    return;
+  }
   vtkSMStringVectorProperty* vectorProp = vtkSMStringVectorProperty::SafeDownCast(prop);
-  assert(vectorProp != nullptr);
+  if (!vectorProp)
+  {
+    return;
+  }
   vectorProp->SetElement(0, url);
   proxy->UpdateVTKObjects();
 
