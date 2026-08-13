@@ -251,8 +251,12 @@ void pqOmniConnectViewsSettingsManager::resetConnectionState()
 void pqOmniConnectViewsSettingsManager::resetOmniClientState()
 {
   pqServer* server = pqActiveObjects::instance().activeServer();
-  vtkSMProxy* connectProxy = server->proxyManager()->GetProxy(vtkPVOmniConnectProxy::OMNICONNECT_GROUP_NAME, vtkPVOmniConnectProxy::OMNICONNECT_PROXY_NAME);
-  m_omniClientEnabled = connectProxy ? vtkPVOmniConnectProxy::GetOmniClientEnabled(connectProxy) : false;
+  m_omniClientEnabled = false;
+  if (server)
+  {
+    vtkSMProxy* connectProxy = server->proxyManager()->GetProxy(vtkPVOmniConnectProxy::OMNICONNECT_GROUP_NAME, vtkPVOmniConnectProxy::OMNICONNECT_PROXY_NAME);
+    m_omniClientEnabled = connectProxy ? vtkPVOmniConnectProxy::GetOmniClientEnabled(connectProxy) : false;
+  }
 }
 
 void pqOmniConnectViewsSettingsManager::onProxyRegistered(const QString& group, const QString& name, vtkSMProxy* proxy)
