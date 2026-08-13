@@ -90,21 +90,25 @@ void vtkOmniConnectUsdExporter::WriteData()
     if(dirEnd > 0)
     {
       settings.LocalOutputDirectory.assign(this->FileName, dirEnd);
-      settings.RootLevelFileName.assign(this->FileName+dirEnd, this->FileName+fileNameLen-extLen);
-      settings.OutputLocal = true;
+    }
+    else
+    {
+      settings.LocalOutputDirectory = ".";
+    }
+    settings.RootLevelFileName.assign(this->FileName+dirEnd, this->FileName+fileNameLen-extLen);
+    settings.OutputLocal = true;
 
-      vtkOmniConnectEnvironment omniEnv{ 0, 1 };
+    vtkOmniConnectEnvironment omniEnv{ 0, 1 };
 
-      omniConnectPass->Initialize(settings, omniEnv, 0.0);
+    omniConnectPass->Initialize(settings, omniEnv, 0.0);
 
-      vtkOmniConnectRendererNode* rendererNode = omniConnectPass->GetSceneGraph();
-      if(rendererNode)
-      {
-        rendererNode->SetRenderingEnabled(false); // Don't render, just output to USD
+    vtkOmniConnectRendererNode* rendererNode = omniConnectPass->GetSceneGraph();
+    if(rendererNode)
+    {
+      rendererNode->SetRenderingEnabled(false); // Don't render, just output to USD
 
-        vtkRenderState s(ren);
-        omniConnectPass->Render(&s);
-      }
+      vtkRenderState s(ren);
+      omniConnectPass->Render(&s);
     }
   }
 }
