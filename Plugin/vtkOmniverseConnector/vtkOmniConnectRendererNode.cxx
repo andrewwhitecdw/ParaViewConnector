@@ -91,7 +91,7 @@ public:
     this->NormalGenerator->FlipNormalsOff();
   }
 
-  void ResetProgressState(const std::list<vtkViewNode*>& children)
+  void ResetProgressState(const vtkViewNode::vtkViewNodeChildren& children)
   {
     this->NumActorNodes = 0;
     for (auto child : children)
