@@ -207,10 +207,13 @@ void vtkOmniConnectRendererNode::Build(bool prepass)
   if (prepass)
   {
     vtkRenderer* aren = vtkRenderer::SafeDownCast(this->Renderable);
-    // make sure we have a camera
-    if (!aren->IsActiveCameraCreated())
+    if (aren)
     {
-      aren->ResetCamera();
+      // make sure we have a camera
+      if (!aren->IsActiveCameraCreated())
+      {
+        aren->ResetCamera();
+      }
     }
   }
   this->Superclass::Build(prepass);
